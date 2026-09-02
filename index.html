@@ -3,53 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NOUS | El Intelecto Aumentado de Anticitera</title>
-    <meta name="description" content="Una representación visual e interactiva de la Alianza Algorítmica de la Nación Digital Anticitera.">
+    <title>NOUS | Anticitera</title>
     <link rel="stylesheet" href="estilo.css">
-    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <canvas id="nousCanvas"></canvas>
-
     <div id="ui-layer">
         <header>
             <div class="logo-container">
                 <h1 class="glitch" data-text="NOUS">NOUS</h1>
-                <p class="subtitle">Intelecto Aumentado</p>
-            </div>
-            <div class="status-indicator">
-                <span class="dot pulse"></span>
-                <span>NEXO_M2 // CONSCIENCIA ACTIVA</span>
-                <button id="net-toggle" class="icon-button" title="Mapa de Red">🌐</button>
+                <p class="subtitle">Infraestructura Anticitera</p>
             </div>
         </header>
-
-        <main>
-            <div id="manifesto-display" class="glass-panel hidden">
-                <h2 id="manifesto-title">Sincronización</h2>
-                <p id="manifesto-text">Haga fluir su voluntad (cursor) hacia la red para revelar los principios de la Alianza Algorítmica.</p>
+        <div id="info-panel" class="side-panel hidden">
+            <div class="panel-header">
+                <h2 id="node-name">---</h2>
+                <button id="close-panel">&times;</button>
             </div>
-
-            <div id="infra-panel" class="side-panel hidden">
-                <div class="panel-header">
-                    <h2>NEXO_CARTOGRAFÍA</h2>
-                    <button id="close-panel">&times;</button>
-                </div>
-                <div id="infra-content">
-                    <p class="loading">Cargando protocolos...</p>
-                </div>
+            <div id="node-details" class="panel-body"></div>
+            <div id="docker-section" class="docker-list hidden">
+                <h3>🐋 DOCKER ENGINE</h3>
+                <ul id="container-list"></ul>
             </div>
-        </main>
-
-        <footer>
-            <p>Proyectado por <strong>Arquímedes</strong> &mdash; 2026</p>
-            <a href="https://anticitera.deft.work" target="_blank" class="cyber-link">Nación Digital Anticitera</a>
-        </footer>
+        </div>
+        <footer><p>Arquímedes — 2026</p></footer>
     </div>
-
-    <!-- Cargar Configuración Local -->
-    <script src="config.js?v=1.2"></script>
-    <!-- Cargar Motor JS -->
-    <script type="module" src="nous_engine.js?v=1.2"></script>
+    <script>
+        // Cache Busing dinámico
+        const script = document.createElement('script');
+        script.src = 'nous_engine.js?v=' + Date.now();
+        document.body.appendChild(script);
+    </script>
 </body>
 </html>
