@@ -3,37 +3,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NOUS | Anticitera</title>
-    <link rel="stylesheet" href="estilo.css">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&display=swap" rel="stylesheet">
+    <meta name="color-scheme" content="dark">
+    <title>NOUS · Observatorio Anticitera</title>
+    <link rel="stylesheet" href="estilo.css?v=20261229b">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
     <canvas id="nousCanvas"></canvas>
+    <div id="tooltip" class="tooltip hidden" role="tooltip"></div>
+
     <div id="ui-layer">
-        <header>
-            <div class="logo-container">
-                <h1 class="glitch" data-text="NOUS">NOUS</h1>
-                <p class="subtitle">Infraestructura Anticitera</p>
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true"></div>
+                <div>
+                    <h1>NOUS</h1>
+                    <p class="subtitle">Observatorio de Infraestructura</p>
+                </div>
+            </div>
+
+            <nav class="mode-switch" aria-label="Modo de visualización">
+                <button class="mode-btn active" data-mode="topology" title="Topología física y de red (tecla 1)">
+                    Topología
+                </button>
+                <button class="mode-btn" data-mode="constellation" title="Constelación de servicios *.deft.work (tecla 2)">
+                    Constelación
+                </button>
+            </nav>
+
+            <div class="header-actions">
+                <div class="search-wrap">
+                    <input type="search" id="node-search" placeholder="Buscar…  /" aria-label="Buscar nodo o servicio" autocomplete="off">
+                </div>
+                <button id="btn-refresh" class="icon-btn" title="Actualizar telemetría" aria-label="Actualizar telemetría">↻</button>
+                <a class="fleet-pill" href="https://status.deft.work" target="_blank" rel="noopener" title="Abrir status.deft.work">
+                    <span class="fleet-dot" id="fleet-dot"></span>
+                    <span id="fleet-pill-text">Flota…</span>
+                </a>
             </div>
         </header>
-        <div id="info-panel" class="side-panel hidden">
-            <div class="panel-header">
-                <h2 id="node-name">---</h2>
-                <button id="close-panel">&times;</button>
-            </div>
-            <div id="node-details" class="panel-body"></div>
-            <div id="docker-section" class="docker-list hidden">
-                <h3>🐋 DOCKER ENGINE</h3>
-                <ul id="container-list"></ul>
+
+        <div class="control-strip">
+            <div class="filter-pills" id="filter-pills"></div>
+            <div class="telemetry-mini" id="telemetry-mini">
+                <span class="tel-item"><span class="tel-label">Nodos</span> <strong id="tel-nodes">—</strong></span>
+                <span class="tel-item"><span class="tel-label">Docker</span> <strong id="tel-docker">—</strong></span>
+                <span class="tel-item"><span class="tel-label">Actualizado</span> <strong id="tel-time">—</strong></span>
             </div>
         </div>
-        <footer><p>Arquímedes — 2026</p></footer>
+
+        <aside id="info-panel" class="side-panel hidden" aria-label="Inspector de nodo">
+            <div class="panel-header">
+                <div>
+                    <div class="panel-eyebrow" id="node-category">NODO</div>
+                    <h2 id="node-name">---</h2>
+                </div>
+                <button id="close-panel" aria-label="Cerrar panel">&times;</button>
+            </div>
+            <div id="node-details" class="panel-body"></div>
+            <div id="fleet-section" class="panel-section hidden">
+                <div class="section-head">
+                    <h3>FLOTA *.DEFT.WORK</h3>
+                    <button id="btn-jump-constellation" class="link-btn">Ver constelación →</button>
+                </div>
+                <div id="fleet-bars" class="fleet-bars"></div>
+                <ul id="fleet-highlights" class="compact-list"></ul>
+            </div>
+            <div id="docker-section" class="panel-section hidden">
+                <div class="section-head">
+                    <h3>DOCKER ENGINE</h3>
+                    <span class="section-meta" id="docker-count"></span>
+                </div>
+                <input type="search" id="docker-filter" class="panel-search" placeholder="Filtrar contenedores…" aria-label="Filtrar contenedores">
+                <ul id="container-list" class="compact-list"></ul>
+            </div>
+        </aside>
+
+        <footer class="bottombar">
+            <div class="legend" id="legend">
+                <span><i style="--c:#e879f9"></i>Red</span>
+                <span><i style="--c:#d4af37"></i>Cloud</span>
+                <span><i style="--c:#22d3ee"></i>LAN</span>
+                <span><i style="--c:#34d399"></i>Edge / OK</span>
+            </div>
+            <div class="canvas-controls">
+                <button id="btn-zoom-out" class="ctrl-btn" title="Alejar">−</button>
+                <button id="btn-reset" class="ctrl-btn" title="Restablecer vista (tecla R)">⟲</button>
+                <button id="btn-zoom-in" class="ctrl-btn" title="Acercar">+</button>
+                <span class="hint">Arrastra · Zoom rueda · Clic para inspeccionar</span>
+            </div>
+        </footer>
     </div>
-    <script>
-        // Cache Busing dinámico
-        const script = document.createElement('script');
-        script.src = 'nous_engine.js?v=' + Date.now();
-        document.body.appendChild(script);
-    </script>
+
+    <script src="nous_engine.js?v=20261229b"></script>
 </body>
 </html>
